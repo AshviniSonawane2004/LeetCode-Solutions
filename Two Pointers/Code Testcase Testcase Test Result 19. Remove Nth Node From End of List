@@ -1,0 +1,35 @@
+
+class Solution {
+    public ListNode removeNthFromEnd(ListNode head, int n) {
+
+        if (head == null) {
+            return head;
+        }
+
+        int count = 0;
+        ListNode itr = head;
+
+        // Step 1: Count nodes
+        while (itr != null) {
+            count++;
+            itr = itr.next;
+        }
+
+        // Step 2: Handle deletion of first node
+        if (n == count) {
+            return head.next;
+        }
+
+        // Step 3: Reach node before the one to delete
+        itr = head;
+
+        for (int i = 1; i < count - n; i++) {
+            itr = itr.next;
+        }
+
+        // Step 4: Delete the node
+        itr.next = itr.next.next;
+
+        return head;
+    }
+}

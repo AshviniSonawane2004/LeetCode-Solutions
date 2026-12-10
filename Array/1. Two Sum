@@ -1,0 +1,42 @@
+Example 1:
+Input: nums = [2,7,11,15], target = 9
+Output: [0,1]
+Explanation:
+The sum of nums[0] and nums[1] is 2 + 7 = 9, which equals the target. Therefore, the indices [0, 1] are returned.
+
+
+
+
+class Solution {
+    public int[] twoSum(int[] nums, int target) {
+        // int i ,j;
+        // //int sum=0;
+        // for(i=0; i<nums.length ; i++)
+        // {
+        //     for(j=i+1; j<nums.length ;j++)
+        //     {
+        //         if(nums[i]+nums[j]==target)
+        //         {
+        //             return new int[]{i,j};
+        //         }
+        //     }
+        // }
+        // return nums;
+
+        Map<Integer , Integer > map = new HashMap<Integer , Integer >();
+
+        for(int i=0 ; i<nums.length; i++){
+           int  result = target - nums[i];
+            if(map.containsKey(result))
+            {
+                return new int[]{
+                    i , map.get(result)
+                };
+
+            }
+            map.put(nums[i] , i);
+        }
+       return new int[]{};
+        
+    }
+}

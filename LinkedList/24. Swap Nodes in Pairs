@@ -1,0 +1,39 @@
+Given a linked list, swap every two adjacent nodes and return its head.
+You must solve the problem without modifying the values in the list's nodes (i.e., only nodes 
+themselves may be changed.)
+
+/**
+ * Definition for singly-linked list.
+ * public class ListNode {
+ *     int val;
+ *     ListNode next;
+ *     ListNode() {}
+ *     ListNode(int val) { this.val = val; }
+ *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+ * }
+ */
+class Solution {
+    public ListNode swapPairs(ListNode head) {
+        ListNode new_node = new ListNode (0);
+        new_node.next=head;
+        ListNode current = new_node;
+        
+        while(current.next != null && current.next.next!=null)
+        {
+           ListNode temp = current.next;
+            // current.setNext(temp);
+            // current.next=temp;
+
+           ListNode second = temp.next;
+           temp.next = second.next;
+           second.next = temp;
+           current.next = second;
+           current =temp;
+
+        }
+        
+
+        
+        return new_node;
+    }
+}
